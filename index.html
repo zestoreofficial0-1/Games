@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>1010 Block Puzzle Game</title>
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="score-section">
+                <div class="score-label">SCORE</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="best-section">
+                <div class="score-label">BEST</div>
+                <div class="score-value" id="bestScore">0</div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="pauseBtn" title="Pause">⏸️</button>
+                <button class="control-btn" id="soundBtn" title="Sound">🔊</button>
+                <button class="control-btn" id="restartBtn" title="Restart">🔄</button>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <!-- Blocks Container -->
+        <div class="blocks-container">
+            <div class="blocks-title">Available Blocks</div>
+            <div class="blocks-grid" id="blocksGrid">
+                <!-- Blocks will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>Game Over!</h2>
+            <div class="final-score">
+                <div class="final-score-label">Your Score</div>
+                <div class="final-score-value" id="finalScore">0</div>
+            </div>
+            <div class="best-score-modal">
+                Best: <span id="modalBestScore">0</span>
+            </div>
+            <button class="modal-btn" id="modalRestartBtn">Play Again</button>
+            <button class="modal-btn secondary" id="modalCloseBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pauseModal" class="modal">
+        <div class="modal-content">
+            <h2>Game Paused</h2>
+            <button class="modal-btn" id="resumeBtn">Resume</button>
+            <button class="modal-btn secondary" id="pauseRestartBtn">Restart</button>
+        </div>
+    </div>
+
+    <!-- Audio Context -->
+    <audio id="placeSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/beep-07a.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clearSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/beep-08b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameOverSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/beep-09.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="Style/script.js"></script>
+</body>
+</html>
